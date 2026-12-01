@@ -1,1 +1,16 @@
+on:
+  push:    
+    branches:
+      - master
+
+
+jobs:
+  build:
+    runs-on: ubuntu-lastest 
+    
+    steps:
+      - name: "printing path"  
+        run: pwd
+      - name: "printing name"
+        run: echo omar        
 
