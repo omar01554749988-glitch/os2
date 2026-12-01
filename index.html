@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Warehouse</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">INVENTORY MANAGEMENT</p>
+        <h1>Mini Warehouse</h1>
+        <p class="subtitle">A small product inventory application</p>
+      </div>
+      <span id="api-status" class="status">Checking API...</span>
+    </header>
+
+    <section class="panel">
+      <h2>Add a product</h2>
+      <form id="product-form">
+        <label>Product name
+          <input id="name" name="name" required maxlength="120" placeholder="e.g. Wireless Mouse">
+        </label>
+        <label>Price
+          <input id="price" name="price" type="number" min="0" step="0.01" required placeholder="250.00">
+        </label>
+        <label>Quantity
+          <input id="quantity" name="quantity" type="number" min="0" step="1" required placeholder="10">
+        </label>
+        <button type="submit">Add product</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Products</h2>
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th>Action</th></tr></thead>
+          <tbody id="products-body"><tr><td colspan="5">Loading products...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Mini Warehouse · Docker Compose demo</footer>
+  </main>
+</body>
+</html>
